@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevista con Familias — Dossier Práctico | UFV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #1B2A4A;
+  --blue:  #2D5FA6;
+  --gold:  #C8922A;
+  --light: #EDF2FA;
+  --cream: #FAF8F5;
+  --text:  #1A2233;
+  --muted: #5A6A80;
+  --border:#D4DCE8;
+  --white: #FFFFFF;
+  --green: #1A6B5C;
+  --red:   #B8451A;
+  --purple:#5B3A8C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--text);font-size:15px;line-height:1.65}
+
+/* ── HEADER ── */
+.site-header{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.header-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;gap:16px}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-area img{height:40px;width:auto;filter:none;background:white;padding:4px 8px;border-radius:4px}
+.logo-sep{width:1px;height:32px;background:rgba(255,255,255,.2)}
+.logo-text .uni{font-size:10px;letter-spacing:.08em;color:#A8BDD4;text-transform:uppercase}
+.logo-text .asig{font-family:'Playfair Display',serif;font-size:14px;color:white;font-weight:600}
+.nav-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.nav-tab{background:transparent;border:1.5px solid rgba(255,255,255,.18);color:rgba(255,255,255,.7);padding:6px 14px;border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;transition:all .2s;white-space:nowrap}
+.nav-tab:hover{background:rgba(255,255,255,.1);color:white}
+.nav-tab.active{background:var(--gold);border-color:var(--gold);color:white}
+.nav-tab.locked{border-color:rgba(200,146,42,.4);color:rgba(200,146,42,.8)}
+.nav-tab.locked:hover{background:rgba(200,146,42,.12);color:var(--gold)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0f1f3d 0%,var(--navy) 50%,#233a6a 100%);color:white;padding:52px 28px 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.025'%3E%3Cpath d='M40 40m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M20 20m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M60 60m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M60 20m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M20 60m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:rgba(200,146,42,.2);border:1px solid rgba(200,146,42,.5);color:var(--gold);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.2;margin-bottom:10px}
+.hero p{font-size:14.5px;color:rgba(255,255,255,.7);max-width:580px;margin:0 auto}
+
+/* ── PAGES ── */
+.page{display:none;max-width:1120px;margin:0 auto;padding:32px 28px 64px}
+.page.active{display:block}
+
+/* ── SECTIONS ── */
+.s-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:5px}
+.s-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.spacer{height:28px}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}.header-inner{flex-direction:column;gap:8px}.nav-tabs{justify-content:center}}
+
+/* ── CARDS ── */
+.card{background:white;border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.card-h{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+
+/* ── CALLOUTS ── */
+.callout{border-radius:8px;padding:14px 18px;margin:16px 0;border-left:4px solid;font-size:13.5px}
+.c-blue{background:#EBF2FB;border-color:var(--blue)}
+.c-gold{background:#FDF5E6;border-color:var(--gold)}
+.c-green{background:#E8F4F1;border-color:var(--green)}
+.c-red{background:#FDF0EB;border-color:var(--red)}
+.c-purple{background:#F2EEF9;border-color:var(--purple)}
+.callout-t{font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.c-blue .callout-t{color:var(--blue)}.c-gold .callout-t{color:var(--gold)}.c-green .callout-t{color:var(--green)}.c-red .callout-t{color:var(--red)}.c-purple .callout-t{color:var(--purple)}
+
+/* ── QUOTE ── */
+.quote{border-left:4px solid var(--gold);padding:12px 18px;background:#FDF5E6;border-radius:0 8px 8px 0;margin:16px 0;font-style:italic;font-size:14px;color:#5A4A1A}
+.quote cite{font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold);display:block;margin-top:5px}
+
+/* ── ACCORDION ── */
+.accord-wrap{margin:20px 0}
+.accord-item{border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden;background:white}
+.accord-btn{width:100%;background:none;border:none;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;color:var(--navy);text-align:left;gap:10px}
+.accord-btn:hover{background:var(--light)}
+.accord-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:transform .25s}
+.accord-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s}
+.accord-body.open{max-height:600px}
+.accord-content{padding:0 18px 16px;font-size:13.5px}
+.accord-item.open .accord-icon{transform:rotate(180deg)}
+
+/* ── TAB GROUP ── */
+.tab-group{margin:20px 0}
+.tab-nav{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:18px}
+.tab-btn{padding:9px 18px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab-btn:hover{color:var(--navy)}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ── LEVELS ── */
+.level-row{display:flex;align-items:stretch;gap:0;margin-bottom:10px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.level-tag{width:48px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-lr;transform:rotate(180deg);flex-shrink:0}
+.lv-prev .level-tag{background:var(--green);color:white}
+.lv-int  .level-tag{background:var(--blue);color:white}
+.lv-seg  .level-tag{background:var(--gold);color:white}
+.level-body{background:white;padding:14px 18px;flex:1}
+.level-body strong{font-size:13.5px;color:var(--navy);display:block;margin-bottom:5px}
+.level-body ul{padding-left:16px;font-size:13px;color:var(--muted)}
+.level-body li{margin-bottom:3px}
+
+/* ── OBJ CARDS ── */
+.obj-card{background:white;border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.obj-n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:white;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-card h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.obj-card p{font-size:12px;color:var(--muted)}
+
+/* ── PROBLEM TREE ── */
+.tree-wrap{background:white;border:1px solid var(--border);border-radius:10px;padding:26px;margin:22px 0;overflow-x:auto}
+.tree-center-label{text-align:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.tree-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tree-node{padding:9px 12px;border-radius:8px;font-size:12px;font-weight:500;text-align:center;min-width:110px;max-width:155px;line-height:1.3}
+.n-eff{background:#FDF0EB;color:var(--red);border:1.5px solid var(--red)}
+.n-cen{background:var(--navy);color:white;font-weight:700;font-size:13px;border-radius:10px;padding:14px 20px;max-width:260px;margin:0 auto}
+.n-cau{background:var(--light);color:var(--blue);border:1.5px solid var(--blue)}
+.tree-line{width:2px;height:14px;background:var(--border);margin:0 auto}
+.tree-hbar{height:2px;background:var(--border);max-width:460px;margin:0 auto}
+
+/* ── CHECKLIST ── */
+.cl-hdr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:700;font-size:12.5px;letter-spacing:.04em}
+.cl-antes{background:var(--navy);color:white}
+.cl-dur{background:var(--blue);color:white}
+.cl-des{background:var(--green);color:white}
+.cl-body{background:white;border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:12px 18px;margin-bottom:18px}
+.ci{display:flex;align-items:flex-start;gap:10px;padding:8px 4px;border-bottom:1px solid #F0F2F5;cursor:pointer;border-radius:4px;transition:background .15s}
+.ci:last-child{border-bottom:none}
+.ci:hover{background:var(--light)}
+.cb{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;background:white}
+.ci.done .cb{background:var(--green);border-color:var(--green)}
+.ci.done .cb::after{content:'✓';color:white;font-size:11px;font-weight:700}
+.ci.done .ct{text-decoration:line-through;color:var(--muted)}
+.ct{font-size:13px}
+.cs{font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+
+/* ── GUIDE PHASES ── */
+.phase-list{margin:18px 0}
+.phase{display:grid;grid-template-columns:52px 1fr;border:1px solid var(--border);background:white;overflow:hidden}
+.phase:first-child{border-radius:10px 10px 0 0}
+.phase:last-child{border-radius:0 0 10px 10px}
+.phase+.phase{border-top:none}
+.ph-num{display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;flex-shrink:0}
+.ph-ap .ph-num{background:var(--navy)}.ph-ex .ph-num{background:var(--blue)}.ph-ac .ph-num{background:var(--green)}.ph-ci .ph-num{background:var(--gold)}
+.ph-body{padding:14px 18px}
+.ph-body h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ph-body p{font-size:13px;color:var(--muted);margin-bottom:6px}
+.phrase{background:var(--light);border-radius:6px;padding:9px 13px;font-size:12.5px;font-style:italic;color:var(--blue);border-left:3px solid var(--blue);margin-top:8px}
+.phrase-lbl{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:2px}
+
+/* ════════════════════════════════════════
+   MÓDULO CONFLICTOS — DECISION TREE
+════════════════════════════════════════ */
+.conflict-intro{background:white;border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px}
+.conflict-intro h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+
+/* Escenario */
+.scenario-box{background:var(--navy);color:white;border-radius:12px;padding:22px 24px;margin-bottom:20px}
+.scenario-box .s-badge{display:inline-block;background:rgba(200,146,42,.25);border:1px solid rgba(200,146,42,.5);color:var(--gold);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.scenario-box h3{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:10px}
+.scenario-box p{font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.6}
+
+/* Decision steps */
+.decision-step{display:none;animation:fadeSlide .3s ease}
+.decision-step.active{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.options-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.opt-btn{background:white;border:2px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;text-align:left;font-family:'Source Sans 3',sans-serif;font-size:13.5px;font-weight:500;color:var(--text);transition:all .2s;display:flex;align-items:flex-start;gap:12px}
+.opt-btn:hover{border-color:var(--blue);background:var(--light);color:var(--blue)}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:var(--light);color:var(--blue);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--border);transition:all .2s}
+.opt-btn:hover .opt-letter{background:var(--blue);color:white;border-color:var(--blue)}
+
+/* Feedback */
+.feedback-box{border-radius:10px;padding:18px 20px;margin:14px 0;border-left:5px solid}
+.fb-wrong{background:#FDF0EB;border-color:var(--red)}
+.fb-ok{background:#FDF5E6;border-color:var(--gold)}
+.fb-great{background:#E8F4F1;border-color:var(--green)}
+.fb-title{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.fb-wrong .fb-title{color:var(--red)}.fb-ok .fb-title{color:var(--gold)}.fb-great .fb-title{color:var(--green)}
+.fb-text{font-size:13px;line-height:1.55}
+.fb-mediator{background:var(--light);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12.5px;color:var(--blue);border-left:3px solid var(--blue)}
+.fb-mediator strong{color:var(--navy)}
+
+.next-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--navy);color:white;border:none;border-radius:8px;padding:10px 20px;font-family:'Source Sans 3',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s}
+.next-btn:hover{background:var(--blue)}
+.restart-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--green);color:white;border:none;border-radius:8px;padding:10px 20px;font-family:'Source Sans 3',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s}
+.progress-bar{background:var(--border);border-radius:20px;height:6px;margin-bottom:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:20px;transition:width .4s ease}
+.step-counter{font-size:11px;color:var(--muted);text-align:right;margin-bottom:6px;font-weight:600;letter-spacing:.05em}
+
+/* Role badge */
+.role-badge{display:inline-flex;align-items:center;gap:6px;background:var(--light);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:14px}
+
+/* ── CASES (locked) ── */
+.case-tabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.ct1{border:2px solid var(--blue);color:var(--blue)}.ct2{border:2px solid var(--green);color:var(--green)}.ct3{border:2px solid var(--red);color:var(--red)}
+.ct1.active{background:var(--blue);color:white}.ct2.active{background:var(--green);color:white}.ct3.active{background:var(--red);color:white}
+.case-tab-btn{padding:7px 18px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;background:none;font-family:'Source Sans 3',sans-serif}
+.cp{display:none}.cp.active{display:block}
+.case-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.case-hdr{padding:18px 22px 14px;border-bottom:1px solid var(--border)}
+.cbadge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+.cb1{background:#EBF2FB;color:var(--blue)}.cb2{background:#E8F4F1;color:var(--green)}.cb3{background:#FDF0EB;color:var(--red)}
+.case-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.case-meta{font-size:12px;color:var(--muted)}
+.case-bdy{padding:22px}
+.info-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:600px){.info-g{grid-template-columns:1fr}}
+.ib{background:var(--light);border-radius:8px;padding:12px 14px}
+.ib-lbl{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.ib-val{font-size:13px;color:var(--text)}
+.script-t{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.turn{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+.tr{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;flex-shrink:0;width:68px;text-align:right;padding-top:8px}
+.tr.tutor{color:var(--blue)}.tr.fam{color:var(--red)}.tr.nota{color:var(--gold)}
+.tb{flex:1;padding:9px 13px;border-radius:8px;font-size:13px;line-height:1.5}
+.tr.tutor+.tb{background:#EBF2FB}.tr.fam+.tb{background:#FDF0EB}.tr.nota+.tb{background:#FDF5E6;font-style:italic;font-size:12.5px}
+.debrief{background:var(--light);border:1.5px solid var(--blue);border-radius:8px;padding:14px 16px;margin-top:18px}
+.debrief h5{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.debrief ul{padding-left:16px;font-size:13px}
+.debrief li{margin-bottom:4px}
+
+/* ── MODAL ── */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(10,18,38,.85);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-ov.open{display:flex}
+.modal-box{background:white;border-radius:14px;max-width:440px;width:100%;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center}
+.modal-lock{font-size:38px;margin-bottom:10px}
+.modal-t{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.modal-s{font-size:13px;color:var(--muted);margin-bottom:20px}
+.modal-inp{width:100%;padding:10px 16px;border:2px solid var(--border);border-radius:8px;font-size:18px;letter-spacing:.3em;text-align:center;font-family:'Source Sans 3',sans-serif;transition:border-color .2s;outline:none}
+.modal-inp:focus{border-color:var(--blue)}
+.modal-inp.err{border-color:var(--red);animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.modal-btn{margin-top:12px;width:100%;padding:11px;background:var(--navy);color:white;border:none;border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.modal-btn:hover{background:var(--blue)}
+.modal-cancel{margin-top:9px;font-size:12px;color:var(--muted);cursor:pointer;display:block}
+.modal-cancel:hover{color:var(--text)}
+.modal-err{font-size:12px;color:var(--red);margin-top:5px;display:none}
+.modal-err.show{display:block}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--navy);color:rgba(255,255,255,.45);text-align:center;padding:16px 28px;font-size:11.5px;margin-top:40px}
+
+/* misc */
+ul.li{padding-left:18px;font-size:13.5px}
+ul.li li{margin-bottom:5px}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <img src="data:image/png;base64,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" alt="Universidad Francisco de Vitoria" style="height:40px;width:auto">
+      <div class="logo-sep"></div>
+      <div class="logo-text">
+        <div class="uni">Universidad Francisco de Vitoria</div>
+        <div class="asig">Orientación Escolar y Familiar</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="goPage('fund')">① Fundamentos</button>
+      <button class="nav-tab" onclick="goPage('conf')">② Conflictos</button>
+      <button class="nav-tab" onclick="goPage('prac')">③ Práctica</button>
+      <button class="nav-tab locked" onclick="openModal()">🔒 Casos</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ══════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-badge">Dossier Práctico · Unidad 8 · Alianza Escuela–Familia</div>
+  <h1>La Entrevista con Familias<br>en Orientación Escolar</h1>
+  <p>Recurso interactivo para el entrenamiento en la alianza familia–escuela. Integra fundamentos teóricos, simulación de conflictos y guías prácticas de aplicación inmediata.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PÁGINA 1: FUNDAMENTOS
+═══════════════════════════════════════════════════ -->
+<main id="pg-fund" class="page active">
+
+  <div class="s-label">Bloque 1</div>
+  <h2 class="s-title">La Alianza Familia–Escuela: ¿por qué importa?</h2>
+
+  <div class="quote">
+    "La familia y la escuela se relacionan porque un niño o una niña son su punto de convergencia, sean como sean esas relaciones en forma, contenido y calidad."
+    <cite>— López Larrosa (2010)</cite>
+  </div>
+
+  <!-- TAB GROUP: necesidades mutuas -->
+  <div class="tab-group">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="tabSwitch(this,'t1')">🏫 Escuela necesita de la familia</button>
+      <button class="tab-btn" onclick="tabSwitch(this,'t2')">🏠 Familia necesita de la escuela</button>
+      <button class="tab-btn" onclick="tabSwitch(this,'t3')">📊 Datos clave</button>
+    </div>
+    <div id="t1" class="tab-panel active">
+      <div class="g2">
+        <div class="card"><div class="card-h">📋 Información y contexto</div><ul class="li"><li>Datos sobre el desarrollo y la historia del alumno en casa</li><li>Contexto sociofamiliar relevante para entender conductas</li><li>Alergias, situaciones médicas, cambios en el entorno</li></ul></div>
+        <div class="card"><div class="card-h">🤝 Colaboración activa</div><ul class="li"><li>Coherencia entre los mensajes del hogar y del centro</li><li>Cumplimiento de los acuerdos establecidos conjuntamente</li><li>Disponibilidad para comunicarse y reunirse regularmente</li></ul></div>
+      </div>
+    </div>
+    <div id="t2" class="tab-panel">
+      <div class="g2">
+        <div class="card"><div class="card-h">📚 Información y orientación</div><ul class="li"><li>Progreso académico, social y emocional del hijo</li><li>Orientación en el desarrollo psicoevolutivo por etapas</li><li>Apoyo para resolver situaciones de riesgo o conflicto</li></ul></div>
+        <div class="card"><div class="card-h">💬 Espacio de colaboración</div><ul class="li"><li>Ser escuchada sin ser juzgada</li><li>Recibir pautas concretas y realistas, no solo críticas</li><li>Sentir que el centro es un aliado, no un juez</li></ul></div>
+      </div>
+    </div>
+    <div id="t3" class="tab-panel">
+      <div class="g3">
+        <div class="card" style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--blue);font-family:'Playfair Display',serif">40–80h</div><div style="font-size:12.5px;color:var(--muted)">horas por curso dedica el docente a entrevistas con familias</div></div>
+        <div class="card" style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--green);font-family:'Playfair Display',serif">#1</div><div style="font-size:12.5px;color:var(--muted)">actividad de relación con el centro a la que más importancia dan los padres (INCE, 1997)</div></div>
+        <div class="card" style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif">2 tipos</div><div style="font-size:12.5px;color:var(--muted)">de entrevista: educativa y terapéutico-orientadora (Núñez Partido, 2001)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout c-gold"><div class="callout-t">💡 Clave práctica</div>La alianza no es espontánea. Requiere construcción activa: crear contexto, establecer confianza y definir roles con claridad desde la primera interacción. <strong>Los docentes dedican entre 40 y 80 horas por curso a entrevistas con familias</strong> — es la actividad de relación con el centro a la que <strong>más importancia dan los padres</strong> (INCE, 1997, en Berzosa et al., 2009).</div>
+
+  <div class="spacer"></div>
+
+  <!-- NIVELES DE INTERVENCIÓN con acordeón -->
+  <div class="s-label">Bloque 2</div>
+  <h2 class="s-title">Niveles de Intervención y sus Objetivos</h2>
+
+  <div class="level-row lv-prev"><div class="level-tag">Prev.</div><div class="level-body"><strong>Nivel I — Preventivo</strong><ul><li>Entrevistas de inicio de curso para conocer el contexto familiar y establecer alianza</li><li>Escuelas de padres y sesiones grupales de orientación familiar</li><li>Comunicación proactiva antes de que aparezcan dificultades</li><li>Detección precoz de factores de riesgo en el entorno del alumno</li></ul></div></div>
+  <div class="level-row lv-int"><div class="level-tag">Inter.</div><div class="level-body"><strong>Nivel II — Intervención ante problemática situacional</strong><ul><li>Entrevista orientadora (básica): contener angustia, redefinir el problema, mejorar comunicación</li><li>Acuerdo consensuado de objetivos y medidas entre familia y centro</li><li>Coordinación tutor–orientador–familia ante dificultades concretas y recientes</li><li>Derivación cuando se detecta problemática estructural o patología grave</li></ul></div></div>
+  <div class="level-row lv-seg"><div class="level-tag">Seg.</div><div class="level-body"><strong>Nivel III — Seguimiento y consolidación</strong><ul><li>Revisión periódica de los acuerdos establecidos: ¿se están cumpliendo?</li><li>Ajuste de medidas según la evolución observada en el alumno</li><li>Registro sistemático en el acta de reunión</li><li>Cierre formal o continuación del proceso según resultados</li></ul></div></div>
+
+  <div class="callout c-blue" style="margin-top:16px"><div class="callout-t">📌 Distinción clave (Núñez Partido, 2001)</div>Es fundamental diferenciar <strong>problemática situacional</strong> (crisis reciente, relaciones aún abiertas al cambio — meses) de <strong>problemática estructural</strong> (dinámica familiar rígida, historia larga — más de un año). Solo la primera es susceptible de intervención orientadora en el contexto escolar. La segunda exige derivación a terapeuta externo.</div>
+
+  <div class="spacer"></div>
+
+  <!-- OBJETIVOS con acordeones interactivos -->
+  <div class="s-label">Bloque 3</div>
+  <h2 class="s-title">Objetivos de la Entrevista — Explora cada uno</h2>
+
+  <div class="accord-wrap">
+    <div class="accord-item" id="ac1">
+      <button class="accord-btn" onclick="toggleAcc('ac1')"><span>1. Conocerse y comprenderse mutuamente</span><span class="accord-icon" style="background:#EBF2FB;color:var(--blue)">▼</span></button>
+      <div class="accord-body"><div class="accord-content">Crear un clima de confianza que permita el intercambio honesto antes de entrar en los problemas. La primera entrevista de curso es especialmente crítica: establece el tono de toda la relación. Preguntar por la historia del alumno, sus habilidades y lo que los padres valoran de él/ella antes de hablar de dificultades.<div class="callout c-green" style="margin-top:10px"><div class="callout-t">En la práctica</div>Reserva los primeros 5 minutos exclusivamente para crear clima. Nunca empieces directamente con el problema, aunque sea urgente.</div></div></div>
+    </div>
+    <div class="accord-item" id="ac2">
+      <button class="accord-btn" onclick="toggleAcc('ac2')"><span>2. Intercambiar información sobre el alumno</span><span class="accord-icon" style="background:#EBF2FB;color:var(--blue)">▼</span></button>
+      <div class="accord-body"><div class="accord-content">Completar el perfil del alumno con datos del contexto familiar que no son visibles en el centro: comportamiento en casa, relaciones con hermanos, cambios recientes, hábitos de estudio, aficiones. Esta información puede transformar completamente la interpretación de un problema escolar.<div class="callout c-blue" style="margin-top:10px"><div class="callout-t">Cita (IES Miguel Catalán)</div>"Saber cómo es el comportamiento del chico en casa y en la vida familiar puede resultar, a veces, decisivo ante el hecho de conductas diferentes en casa o en el colegio."</div></div></div>
+    </div>
+    <div class="accord-item" id="ac3">
+      <button class="accord-btn" onclick="toggleAcc('ac3')"><span>3. Elaborar un plan de actuación conjunto</span><span class="accord-icon" style="background:#EBF2FB;color:var(--blue)">▼</span></button>
+      <div class="accord-body"><div class="accord-content">Los acuerdos deben ser <strong>consensuados, no impuestos</strong>. Cada parte debe saber qué le corresponde hacer: ¿qué hará el centro?, ¿qué hará la familia?, ¿qué hará el alumno? Los acuerdos sin corresponsabilidad no funcionan. La forma de llegar a ellos es a través de preguntas abiertas: <em>"¿Qué les parece razonable intentar?"</em><div class="callout c-gold" style="margin-top:10px"><div class="callout-t">Trampa frecuente</div>El orientador decide unilateralmente las medidas y se las comunica a la familia. Esto no es un acuerdo, es una instrucción. Y las instrucciones no sostenidas en motivación propia raramente se cumplen.</div></div></div>
+    </div>
+    <div class="accord-item" id="ac4">
+      <button class="accord-btn" onclick="toggleAcc('ac4')"><span>4. Contener la angustia familiar</span><span class="accord-icon" style="background:#EBF2FB;color:var(--blue)">▼</span></button>
+      <div class="accord-body"><div class="accord-content">La angustia sigue una curva en forma de U invertida: primero sube, luego baja. El orientador debe <strong>permitir que la familia recorra esta curva completa</strong> sin interrumpir prematuramente. Si cortamos la expresión emocional demasiado pronto, la angustia queda encapsulada y bloqueará el trabajo posterior.<div class="callout c-purple" style="margin-top:10px"><div class="callout-t">Papel del orientador</div>No apagar el fuego rápido. Crear el espacio seguro donde las emociones puedan expresarse de forma completa antes de pasar a la fase de soluciones.</div></div></div>
+    </div>
+    <div class="accord-item" id="ac5">
+      <button class="accord-btn" onclick="toggleAcc('ac5')"><span>5. Redefinir el problema</span><span class="accord-icon" style="background:#EBF2FB;color:var(--blue)">▼</span></button>
+      <div class="accord-body"><div class="accord-content">Desplazar el foco del <em>detonante externo</em> ("el problema es que suspende") hacia las <em>reacciones relacionales internas</em> ("¿cómo les ha afectado esto a ustedes como familia? ¿cómo ha cambiado la relación entre todos?"). El síntoma escolar raramente es el problema central: es la punta del iceberg.<div class="callout c-green" style="margin-top:10px"><div class="callout-t">Pregunta clave del orientador sistémico</div>"¿Cómo les ha afectado esta situación a cada uno de ustedes?" — Esta pregunta desplaza el foco del alumno como "problema" hacia el sistema relacional como contexto de cambio.</div></div></div>
+    </div>
+    <div class="accord-item" id="ac6">
+      <button class="accord-btn" onclick="toggleAcc('ac6')"><span>6. Orientarles en la educación de su hijo</span><span class="accord-icon" style="background:#EBF2FB;color:var(--blue)">▼</span></button>
+      <div class="accord-body"><div class="accord-content">Ofrecer pautas prácticas adaptadas al contexto familiar concreto, sin posicionarse como juez de las decisiones parentales. La orientación eficaz es la que el padre/madre puede y quiere implementar — no la que sería ideal en teoría.<div class="callout c-red" style="margin-top:10px"><div class="callout-t">Evitar</div>El rol de "experto que sabe cómo educar a sus hijos". Este posicionamiento cierra la alianza. El orientador es un facilitador, no un árbitro de la crianza.</div></div></div>
+    </div>
+  </div>
+
+  <!-- ÁRBOL DE PROBLEMAS -->
+  <div class="tree-wrap">
+    <div class="card-h" style="font-family:'Playfair Display',serif;font-size:17px;margin-bottom:6px">🌳 Árbol de Análisis Familia–Escuela</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:20px">Herramienta para comprender la estructura del problema antes de intervenir. Úsalo para identificar qué nivel corresponde trabajar.</div>
+    <div class="tree-center-label">EFECTOS / CONSECUENCIAS VISIBLES EN EL CENTRO</div>
+    <div class="tree-row" style="margin-bottom:8px">
+      <div class="tree-node n-eff">Fracaso escolar o bajo rendimiento</div>
+      <div class="tree-node n-eff">Conducta disruptiva en clase</div>
+      <div class="tree-node n-eff">Conflicto familia–centro</div>
+      <div class="tree-node n-eff">Aislamiento social del alumno</div>
+    </div>
+    <div class="tree-hbar"></div>
+    <div class="tree-line"></div>
+    <div class="n-cen" style="margin:0 auto 0 auto">⚠️ PROBLEMA CENTRAL<br><span style="font-weight:400;font-size:12px">Ruptura o debilitamiento de la alianza familia–escuela</span></div>
+    <div class="tree-line"></div>
+    <div class="tree-hbar"></div>
+    <div class="tree-center-label" style="margin-top:8px">CAUSAS / FACTORES SUBYACENTES</div>
+    <div class="tree-row" style="margin-top:8px">
+      <div class="tree-node n-cau">Falta de comunicación regular y proactiva</div>
+      <div class="tree-node n-cau">Expectativas no alineadas entre familia y centro</div>
+      <div class="tree-node n-cau">Crisis familiar situacional no gestionada</div>
+      <div class="tree-node n-cau">Formación insuficiente del tutor/orientador</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     PÁGINA 2: MANEJO DE CONFLICTOS
+═══════════════════════════════════════════════════ -->
+<main id="pg-conf" class="page">
+
+  <div class="s-label">Módulo Interactivo</div>
+  <h2 class="s-title">Manejo de Conflictos en la Entrevista Familiar</h2>
+
+  <div class="conflict-intro">
+    <h3>El Orientador como Mediador: una habilidad entrenable</h3>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:6px">El orientador no es juez, ni aliado de ninguna parte. Su rol es <strong>crear las condiciones para que la familia encuentre su propia solución</strong>. Esto exige habilidades concretas: contener sin reprimir, redirigir sin imponer, y sostener la tensión sin apresurarse a resolverla.</p>
+    <div class="callout c-purple" style="margin-top:14px"><div class="callout-t">🔷 El papel mediador: tres principios</div>
+      <ul class="li" style="margin-top:6px">
+        <li><strong>Neutralidad activa:</strong> no toma partido, pero tampoco es pasivo. Facilita el diálogo y garantiza que todos sean escuchados.</li>
+        <li><strong>Autoridad de proceso, no de contenido:</strong> decide cómo se habla, no qué se decide.</li>
+        <li><strong>Foco en el alumno:</strong> cuando la tensión entre adultos crece, devolver el centro al niño o joven reorienta la conversación.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ALGORITMO INTERACTIVO -->
+  <div class="scenario-box">
+    <div class="s-badge">Caso práctico · Role-play mental</div>
+    <h3>La reunión que empieza mal</h3>
+    <p>Eres orientador/a. Los padres de Carlos (13 años) han solicitado una reunión urgente. Al entrar, el padre dice sin sentarse: <em>"Espero que hoy me expliquen por qué mi hijo ha suspendido todo. Porque la culpa no es de él, es de cómo llevan esto aquí."</em> La madre asiente visiblemente nerviosa. Carlos no está presente.</p>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:12%"></div></div>
+  <div class="step-counter" id="stepCtr">Paso 1 de 6</div>
+
+  <!-- STEP 1 -->
+  <div class="decision-step active" id="s1">
+    <div class="role-badge">🎭 Tu rol: Orientador/a · Momento: los padres acaban de entrar y el padre acusa al centro</div>
+    <p style="font-size:14px;margin-bottom:14px;font-weight:600;color:var(--navy)">¿Cuál es tu primera respuesta?</p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="answer(1,'A')"><span class="opt-letter">A</span><span>"Entiendo su preocupación. Por eso les he pedido que vengan: para que podamos hablar de esto juntos. ¿Quieren sentarse?"</span></button>
+      <button class="opt-btn" onclick="answer(1,'B')"><span class="opt-letter">B</span><span>"Vamos a empezar explicándoles las notas de Carlos y los motivos de cada suspenso."</span></button>
+      <button class="opt-btn" onclick="answer(1,'C')"><span class="opt-letter">C</span><span>"Las notas son resultado de un trabajo conjunto. Antes de hablar de culpas, revisemos los hechos."</span></button>
+    </div>
+    <div id="fb1"></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="decision-step" id="s2">
+    <div class="role-badge">🎭 Momento: los padres se sientan. La madre empieza a llorar en silencio.</div>
+    <p style="font-size:14px;margin-bottom:14px;font-weight:600;color:var(--navy)">¿Cómo reaccionas ante las lágrimas de la madre?</p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="answer(2,'A')"><span class="opt-letter">A</span><span>Dejas un momento de silencio y luego dices: "Veo que esto es muy difícil para ustedes. Tómense el tiempo que necesiten."</span></button>
+      <button class="opt-btn" onclick="answer(2,'B')"><span class="opt-letter">B</span><span>Sigues hablando de las notas para no interrumpir el hilo y esperas que ella se recupere sola.</span></button>
+      <button class="opt-btn" onclick="answer(2,'C')"><span class="opt-letter">C</span><span>Dices rápidamente: "No se preocupe, seguro que entre todos encontramos una solución." Y continúas.</span></button>
+    </div>
+    <div id="fb2"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="decision-step" id="s3">
+    <div class="role-badge">🎭 Momento: el padre interrumpe y dice "Lo que yo quiero saber es qué van a hacer ustedes diferente."</div>
+    <p style="font-size:14px;margin-bottom:14px;font-weight:600;color:var(--navy)">El padre exige acción del centro. ¿Qué haces como mediador?</p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="answer(3,'A')"><span class="opt-letter">A</span><span>Le propones medidas concretas del centro para mejorar el seguimiento de Carlos y pides su opinión sobre ellas.</span></button>
+      <button class="opt-btn" onclick="answer(3,'B')"><span class="opt-letter">B</span><span>Dices: "Esa es una buena pregunta. Y también me gustaría saber qué pueden hacer ustedes desde casa. Lo que funciona aquí siempre es el trabajo conjunto."</span></button>
+      <button class="opt-btn" onclick="answer(3,'C')"><span class="opt-letter">C</span><span>Le explicas que ya hacéis suficiente desde el centro y que la responsabilidad también es de los padres.</span></button>
+    </div>
+    <div id="fb3"></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="decision-step" id="s4">
+    <div class="role-badge">🎭 Momento: el padre y la madre empiezan a discutir entre ellos sobre quién se encarga de los deberes en casa.</div>
+    <p style="font-size:14px;margin-bottom:14px;font-weight:600;color:var(--navy)">La reunión se desvía hacia un conflicto de pareja. ¿Cómo actúas?</p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="answer(4,'A')"><span class="opt-letter">A</span><span>Dejas que lo ventilen un poco: es información valiosa sobre la dinámica familiar.</span></button>
+      <button class="opt-btn" onclick="answer(4,'B')"><span class="opt-letter">B</span><span>Intervienes con calma: "Entiendo que hay tensiones en casa. Podemos hablar de eso, pero hoy nuestro foco es Carlos. ¿Podemos volver a él?"</span></button>
+      <button class="opt-btn" onclick="answer(4,'C')"><span class="opt-letter">C</span><span>Les dices que este no es el lugar para discutir su relación y que deberían tratarlo en otro contexto.</span></button>
+    </div>
+    <div id="fb4"></div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="decision-step" id="s5">
+    <div class="role-badge">🎭 Momento: la reunión ha avanzado. Es hora de cerrar con acuerdos.</div>
+    <p style="font-size:14px;margin-bottom:14px;font-weight:600;color:var(--navy)">¿Cómo formulas los acuerdos al final de la entrevista?</p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="answer(5,'A')"><span class="opt-letter">A</span><span>"Lo que queda acordado es: el centro hará X, Y, Z. Y esperamos que ustedes en casa hagan A, B, C. ¿De acuerdo?"</span></button>
+      <button class="opt-btn" onclick="answer(5,'B')"><span class="opt-letter">B</span><span>"Hemos hablado de muchas cosas. ¿Qué es lo que cada uno de ustedes se lleva para hacer esta semana? ¿Y qué haremos nosotros desde aquí?"</span></button>
+      <button class="opt-btn" onclick="answer(5,'C')"><span class="opt-letter">C</span><span>Resumes lo hablado y dices que ya les enviarás un correo con los acuerdos para que los revisen.</span></button>
+    </div>
+    <div id="fb5"></div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="decision-step" id="s6">
+    <div class="role-badge">🎭 Momento: despedida. El padre estrecha tu mano y dice "Gracias, necesitábamos esto."</div>
+    <p style="font-size:14px;margin-bottom:14px;font-weight:600;color:var(--navy)">La entrevista ha concluido. ¿Qué haces a continuación?</p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="answer(6,'A')"><span class="opt-letter">A</span><span>Registras los acuerdos en el acta, fijas la próxima fecha de seguimiento y lo comunicas al tutor.</span></button>
+      <button class="opt-btn" onclick="answer(6,'B')"><span class="opt-letter">B</span><span>Esperas a que el alumno muestre mejoras para volver a contactar con la familia.</span></button>
+      <button class="opt-btn" onclick="answer(6,'C')"><span class="opt-letter">C</span><span>Comentas con otros profesores lo hablado en la reunión para que todos estén al corriente.</span></button>
+    </div>
+    <div id="fb6"></div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="decision-step" id="sfinal">
+    <div class="feedback-box fb-great">
+      <div class="fb-title">🏆 Has completado el recorrido</div>
+      <div class="fb-text">Has navegado las seis fases críticas de una entrevista conflictiva: <strong>acogida bajo tensión, manejo emocional, redireccionamiento, encauzamiento del conflicto de pareja, formulación de acuerdos y cierre con seguimiento</strong>. Recuerda: el orientador eficaz no es el que evita la tensión, sino el que la acompaña hasta que se transforma en colaboración.</div>
+      <div class="fb-mediator"><strong>Resumen del rol mediador:</strong> Neutralidad · Escucha activa · Redirección hacia el alumno · Acuerdos consensuados · Seguimiento sistemático</div>
+    </div>
+    <button class="restart-btn" onclick="restartConflict()">↺ Repetir desde el principio</button>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     PÁGINA 3: PRÁCTICA
+═══════════════════════════════════════════════════ -->
+<main id="pg-prac" class="page">
+
+  <div class="s-label">Herramienta 1</div>
+  <h2 class="s-title">Checklist de Preparación de la Entrevista</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Marca cada ítem completado. Funciona como guía de autoevaluación antes, durante y después.</p>
+
+  <div class="cl-hdr cl-antes">⏳ ANTES — Preparación</div>
+  <div class="cl-body">
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Definir el objetivo concreto de esta entrevista<span class="cs">¿Es informativa, orientadora o terapéutica? ¿Qué quiero conseguir exactamente?</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Revisar el expediente y entrevistas previas<span class="cs">Notas anteriores, acuerdos previos, perfil académico y emocional del alumno.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Preparar guion con los puntos a tratar<span class="cs">No para seguirlo rígidamente, sino para no perder el hilo durante la conversación.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Convocatoria clara: hora de inicio Y de finalización<span class="cs">Los padres necesitan saber cuánto tiempo durará. La duración indefinida genera ansiedad.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Asegurar espacio privado sin interrupciones<span class="cs">Sin mesas que interpongan distancia excesiva, sin ventanas a pasillos transitados.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Confirmar quién asistirá<span class="cs">Ambos progenitores si es posible, especialmente en situaciones familiares complejas.</span></div></div>
+  </div>
+
+  <div class="cl-hdr cl-dur">▶ DURANTE — Apertura y exploración</div>
+  <div class="cl-body">
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Comenzar clarificando el objetivo de la reunión<span class="cs">Centrar expectativas desde el inicio evita malentendidos y dispersión.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Empezar por aspectos positivos del alumno<span class="cs">Equilibrio negativo/positivo: nunca solo quejas, nunca solo halagos vacíos.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Hacer preguntas abiertas, no interrogatorio cerrado<span class="cs">"¿Cómo ven ustedes la situación?" en lugar de "¿Ha mejorado en casa?"</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Escuchar sin interrumpir; gestionar tiempos y turnos<span class="cs">El orientador no es el que más habla. Es el que más escucha y mejor encauza.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Adaptar el lenguaje al nivel de comprensión de los padres<span class="cs">Evitar jerga psicopedagógica que excluya o distancie.</span></div></div>
+  </div>
+
+  <div class="cl-hdr cl-dur" style="background:#3A6FA6">▶ DURANTE — Acuerdos y conclusiones</div>
+  <div class="cl-body">
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Formular acuerdos de forma participativa, no impuesta<span class="cs">"¿Les parece razonable? ¿Qué podría hacer cada uno desde su lugar?"</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Definir responsabilidades: ¿qué hará el centro? ¿la familia? ¿el alumno?<span class="cs">Los tres actores deben quedar con compromisos explícitos y concretos.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Resumir verbalmente los acuerdos antes de finalizar<span class="cs">Que queden explícitos y confirmados por ambas partes en voz alta antes de despedirse.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Concretar la meta compartida: ¿qué queremos lograr juntos?<span class="cs">Una meta común ancla todos los acuerdos y facilita el seguimiento posterior.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Fijar mecanismo y fecha de seguimiento<span class="cs">Los acuerdos sin seguimiento se disuelven. Concretar cuándo y cómo se revisan.</span></div></div>
+  </div>
+
+  <div class="cl-hdr cl-des">✔ DESPUÉS — Cierre y registro</div>
+  <div class="cl-body">
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Registrar los acuerdos en el acta de reunión<span class="cs">Incluir: fecha, asistentes, puntos tratados, compromisos y próxima revisión.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Comunicar al equipo docente lo relevante<span class="cs">Manteniendo la confidencialidad: solo lo necesario para la coordinación.</span></div></div>
+    <div class="ci" onclick="ck(this)"><div class="cb"></div><div class="ct">Evaluar si se alcanzaron los objetivos planteados<span class="cs">Reflexión personal: ¿qué funcionó? ¿qué haría diferente? ¿qué tipo de entrevista era?</span></div></div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <!-- GUION ESTRUCTURADO -->
+  <div class="s-label">Herramienta 2</div>
+  <h2 class="s-title">Guion Estructurado de Entrevista</h2>
+
+  <div class="phase-list">
+    <div class="phase ph-ap"><div class="ph-num">1</div><div class="ph-body"><h4>Apertura y creación de clima</h4><p>Recibir cordialmente, agradecer la asistencia, crear confianza antes de entrar en materia. Clarificar objetivo y duración.</p><div class="phrase"><span class="phrase-lbl">Ejemplo</span>"Gracias por venir. Tenemos hasta las X. El objetivo de hoy es poner en común cómo está [nombre] y ver juntos qué podemos hacer. Cuenten con libertad para decir lo que piensan."</div></div></div>
+    <div class="phase ph-ex"><div class="ph-num">2</div><div class="ph-body"><h4>Exploración bidireccional</h4><p>Compartir información sobre el alumno. Dar y pedir. Escuchar la perspectiva de la familia. Usar preguntas abiertas.</p><div class="phrase"><span class="phrase-lbl">Preguntas útiles</span>"¿Cómo le ven en casa últimamente?" · "¿Qué les funciona con él/ella?" · "¿Hay algo que les preocupe especialmente y quieran que sepamos?"</div></div></div>
+    <div class="phase ph-ac"><div class="ph-num">3</div><div class="ph-body"><h4>Acuerdos, meta compartida y plan</h4><p>Identificar qué puede hacer cada parte. Formular una meta común. Los acuerdos deben ser concretos, realistas y aceptados — nunca impuestos. Resumir en voz alta antes de cerrar.</p><div class="phrase"><span class="phrase-lbl">Formulación de acuerdos</span>"Lo que acordamos es: desde el centro haremos X, ustedes en casa intentarán Y. ¿Les parece razonable? Revisamos en [fecha]."</div></div></div>
+    <div class="phase ph-ci"><div class="ph-num">4</div><div class="ph-body"><h4>Cierre y seguimiento</h4><p>Confirmar los acuerdos, concretar el próximo contacto, despedida que refuerce la alianza. Dejar la puerta abierta.</p><div class="phrase"><span class="phrase-lbl">Cierre modelo</span>"Para resumir: hemos acordado X e Y. Quedamos en hablar de nuevo el [fecha]. Si antes surge algo, no duden en escribirme. Muchas gracias."</div></div></div>
+  </div>
+
+  <div class="callout c-red"><div class="callout-t">⚠️ Errores frecuentes</div><ul class="li"><li><strong>Solo dar quejas sin analizar soluciones:</strong> el padre que solo recibe críticas se siente solo y se cierra.</li><li><strong>Hacer preguntas cerradas en cascada:</strong> convierte la entrevista en interrogatorio.</li><li><strong>Querer resolver demasiado en una sola sesión:</strong> focaliza en uno o dos objetivos.</li><li><strong>Dejar los acuerdos para el correo posterior:</strong> el resumen de acuerdos debe hacerse en voz alta antes de despedirse.</li><li><strong>Exteriorizar prisa:</strong> mirar el reloj destruye la confianza.</li></ul></div>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     PÁGINA 4: CASOS (contraseña)
+═══════════════════════════════════════════════════ -->
+<main id="pg-casos" class="page">
+
+  <div class="s-label">Role-Playing · Uso exclusivo del profesorado</div>
+  <h2 class="s-title">Casos Prácticos para el Aula</h2>
+  <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px">Tres estudiantes participan de forma aleatoria, sin preparación del caso. El profesor interpreta a los padres. Objetivo: practicar la entrevista en vivo.</p>
+
+  <div class="callout c-gold" style="margin-bottom:22px"><div class="callout-t">📋 Instrucciones para el Profesor</div>Selecciona uno de los tres casos. Lee el perfil y libreto antes de clase. Tras la práctica, usa las "Claves de debriefing" para guiar la reflexión grupal. Los estudiantes solo han leído el dossier — no conocen el caso.</div>
+
+  <div class="case-tabs">
+    <button class="case-tab-btn ct1 active" onclick="showCase(1)">Caso 1 — Académico</button>
+    <button class="case-tab-btn ct2" onclick="showCase(2)">Caso 2 — Conductual</button>
+    <button class="case-tab-btn ct3" onclick="showCase(3)">Caso 3 — Emocional</button>
+  </div>
+
+  <!-- CASO 1 -->
+  <div class="cp active" id="c1">
+    <div class="case-card">
+      <div class="case-hdr"><div class="cbadge cb1">Caso 1 · Problema Académico</div><div class="case-title">Diego, 14 años — "El que podría pero no quiere"</div><div class="case-meta">ESO 3º · Padre activo y crítico · Madre callada pero angustiada · Separación en curso</div></div>
+      <div class="case-bdy">
+        <div class="info-g">
+          <div class="ib"><div class="ib-lbl">Contexto del alumno</div><div class="ib-val">Diego era brillante hasta 1º ESO. Desde 2º el rendimiento ha caído: suspende 4 asignaturas, no entrega tareas, se distrae. El profesorado lo describe como "listo pero vago". Socialmente bien integrado.</div></div>
+          <div class="ib"><div class="ib-lbl">Contexto familiar</div><div class="ib-val">Los padres llevan 18 meses en proceso de separación. Padre con custodia compartida, vive fuera. Hay tensión entre los dos. El padre tiene expectativas altas; la madre tiende a minimizar.</div></div>
+          <div class="ib"><div class="ib-lbl">Problema central</div><div class="ib-val">Bajo rendimiento que puede esconder una respuesta emocional ante la crisis familiar, no detectada por ninguna de las dos partes.</div></div>
+          <div class="ib"><div class="ib-lbl">Actitud</div><div class="ib-val"><strong>Padre:</strong> defensivo, culpa a la madre y al centro. <strong>Madre:</strong> ambivalente, se pone de parte del hijo pero está angustiada en privado.</div></div>
+        </div>
+        <div class="script-t">🎭 LIBRETO</div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">Los dos padres entran juntos con tensión visible. El padre entra primero, con paso firme. La madre le sigue con cara de cansancio. Se sientan sin mirarse.</div></div>
+        <div class="turn"><div class="tr tutor">Tutor</div><div class="tb">Gracias por venir los dos. Tenemos hasta las X. Quería hablar sobre Diego porque hay cosas que me preocupan, pero primero me gustaría escuchar cómo lo ven ustedes desde casa.</div></div>
+        <div class="turn"><div class="tr fam">Padre</div><div class="tb">A ver, yo he visto las notas. Diego puede perfectamente. El problema es que le tienen mal acostumbrado aquí. Antes sacaba notables, ¿qué ha cambiado?</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">[Callada. Si el tutor la interpela:] Bueno, en casa también está un poco raro. Pero tampoco lo veo tan mal.</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">El tutor debe manejar la tensión sin tomar partido. Clave: redirigir hacia Diego, no hacia los adultos. Si el padre escala, referir en plural: "Lo que vemos en el centro es que..."</div></div>
+        <div class="turn"><div class="tr fam">Padre</div><div class="tb">[Si el tutor nombra la separación:] Eso no tiene nada que ver. Los niños se adaptan. Lo que necesita es exigencia, no excusas.</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">[Si se habla de la separación, baja la voz:] Quizás sí que le está afectando más de lo que creemos... [mira al padre con incomodidad]</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">El tutor NO debe profundizar en la dinámica de la separación (excede el contexto escolar). Debe validar la emoción y redirigir hacia acuerdos concretos: ¿qué puede hacer cada uno para acompañar mejor a Diego?</div></div>
+        <div class="debrief"><h5>🧩 Claves de Debriefing</h5><ul><li>¿Supo manejar la tensión entre los padres sin alinearse con ninguno?</li><li>¿Usó preguntas abiertas o cayó en el interrogatorio?</li><li>¿Nombró la separación como factor? ¿Fue el momento adecuado?</li><li>¿Llegaron a acuerdos concretos o la entrevista terminó sin cierre?</li><li>¿Qué tipo de entrevista era esta: educativa o con componente orientador?</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASO 2 -->
+  <div class="cp" id="c2">
+    <div class="case-card">
+      <div class="case-hdr"><div class="cbadge cb2">Caso 2 · Problema Conductual</div><div class="case-title">Sofía, 11 años — "La conflictiva que nadie entiende"</div><div class="case-meta">Primaria 5º · Madre sobreprotectora · Sin figura paterna · Defensiva desde el inicio</div></div>
+      <div class="case-bdy">
+        <div class="info-g">
+          <div class="ib"><div class="ib-lbl">Contexto del alumno</div><div class="ib-val">Sofía tiene episodios repetidos de agresividad verbal hacia compañeros y algún docente. Se levanta de su sitio, interrumpe, dificulta el seguimiento de normas. Fuera del aula es cariñosa y busca el contacto adulto.</div></div>
+          <div class="ib"><div class="ib-lbl">Contexto familiar</div><div class="ib-val">La madre trabaja mucho y compensa con permisividad en casa. No hay normas claras. El padre ausente desde que Sofía tenía 3 años. La madre defiende a la hija sistemáticamente ante el colegio.</div></div>
+          <div class="ib"><div class="ib-lbl">Problema central</div><div class="ib-val">Conducta disruptiva que responde a necesidad de atención y límites no cubiertos. La sobreprotección materna impide al centro actuar con coherencia.</div></div>
+          <div class="ib"><div class="ib-lbl">Actitud</div><div class="ib-val"><strong>Madre: muy defensiva.</strong> Llega ya a la defensiva. Cada problema del centro tiene una explicación que culpa al entorno: "los otros la provocan", "la maestra le tiene manía".</div></div>
+        </div>
+        <div class="script-t">🎭 LIBRETO</div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">La madre entra ya tensa. Antes de sentarse dice: "Espero que esto no sea para decirme que mi hija es un problema, porque ella en casa es un cielo."</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">Mire, ya me han llamado tres veces este trimestre. ¿No creen que exageran un poco? Sofía me dice que los otros la provocan y que nadie la defiende.</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">El tutor NO debe entrar en debate sobre quién tiene razón. Clave: validar la emoción antes del contenido. "Entiendo que le preocupa mucho, y precisamente por eso estamos aquí."</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">[Si el tutor habla de límites:] Yo con mi hija sí que tengo normas. Lo que pasa es que aquí no saben manejarla. ¿Qué hacen ustedes para que ella se sienta bien?</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">La madre devuelve el problema al centro. El tutor debe mantener la posición sin atacar y redirigir al trabajo conjunto: "Precisamente lo que queremos es trabajar CON usted, no sin usted."</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">[Si el tutor crea alianza y pregunta cómo es en casa, baja la guardia:] Bueno... a veces en casa también se pone muy borde cuando le digo que no. Pero es que está en una edad difícil, ¿no?</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">Esta es la apertura: la madre reconoce algo. El tutor debe recogerlo sin juzgar y construir el acuerdo desde ahí. "Eso que me cuenta es muy valioso. Si en casa también pasa, podemos trabajar juntos en dar mensajes coherentes."</div></div>
+        <div class="debrief"><h5>🧩 Claves de Debriefing</h5><ul><li>¿Consiguió no entrar en el debate "quién tiene la culpa"?</li><li>¿Validó la emoción de la madre antes del contenido?</li><li>¿Identificó y aprovechó el momento de apertura de la madre?</li><li>¿Propuso acuerdos concretos sobre coherencia hogar–centro?</li><li>¿Cómo manejó la comunicación no verbal ante la hostilidad inicial?</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASO 3 -->
+  <div class="cp" id="c3">
+    <div class="case-card">
+      <div class="case-hdr"><div class="cbadge cb3">Caso 3 · Problema Emocional / Familiar</div><div class="case-title">Adrián, 16 años — "El invisible que empezó a fallar"</div><div class="case-meta">Bachillerato 1º · Familia colaboradora pero desbordada · Duelo reciente no elaborado</div></div>
+      <div class="case-bdy">
+        <div class="info-g">
+          <div class="ib"><div class="ib-lbl">Contexto del alumno</div><div class="ib-val">Adrián era discreto y aplicado. Hace cuatro meses comenzó a faltar con justificantes médicos repetidos, entrega tareas incompletas y ha tenido dos crisis de llanto en el aula. Sus amigos dicen que "está muy raro".</div></div>
+          <div class="ib"><div class="ib-lbl">Contexto familiar</div><div class="ib-val">El abuelo materno, muy cercano a Adrián, falleció hace cinco meses. La madre lleva el duelo en silencio. El padre no sabe cómo hablar del tema. La familia "tira para adelante" sin procesar la pérdida.</div></div>
+          <div class="ib"><div class="ib-lbl">Problema central</div><div class="ib-val">Duelo no elaborado con expresión sintomática en el ámbito escolar. La familia no ha conectado las dificultades del hijo con la pérdida.</div></div>
+          <div class="ib"><div class="ib-lbl">Actitud</div><div class="ib-val"><strong>Colaboradores pero desconcertados.</strong> La madre puede bloquearse si se nombra al abuelo. El padre busca soluciones prácticas inmediatas.</div></div>
+        </div>
+        <div class="script-t">🎭 LIBRETO</div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">Los padres entran con cara de preocupación genuina. El padre lleva una libreta. La madre tiene los ojos ligeramente rojos.</div></div>
+        <div class="turn"><div class="tr fam">Padre</div><div class="tb">Buenos días. Nos preocupó mucho su mensaje. Adrián en casa también está... distinto. Pero no sabemos si es la edad o qué. ¿Qué está pasando exactamente?</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">El tutor describe los síntomas observados sin etiquetar. Pregunta por cambios en casa de forma abierta y cuidadosa.</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">[Si el tutor pregunta si ha habido cambios:] [Pausa larga] Perdimos a mi padre en noviembre. Fue muy duro para todos. [Voz entrecortada] Pero intentamos no darle más drama a Adrián.</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">Momento crítico. Dar espacio al silencio. NO decir "lo siento, pero sigamos". Reconocer el peso de lo que acaba de compartir.</div></div>
+        <div class="turn"><div class="tr fam">Padre</div><div class="tb">[Intentando recuperar el hilo:] ¿Cree que necesita un psicólogo? ¿Qué podemos hacer desde casa para que mejore en los estudios?</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">El padre busca acción concreta. El tutor debe ayudarles a conectar el duelo con el síntoma escolar antes de ir a soluciones. "Lo que me cuentan es muy importante. El centro escolar puede estar diciéndoles algo."</div></div>
+        <div class="turn"><div class="tr fam">Madre</div><div class="tb">[Si el tutor conecta el duelo con la conducta:] ¿Cree que es por lo del abuelo? Nosotros pensamos que ya lo había superado... nunca lloró en el funeral.</div></div>
+        <div class="turn"><div class="tr nota">Nota</div><div class="tb">No diagnosticar. Sí abrir la posibilidad de que el duelo no elaborado pueda expresarse de otras maneras. Proponer orientación psicológica externa si hay señales de que se necesita intervención más profunda.</div></div>
+        <div class="debrief"><h5>🧩 Claves de Debriefing</h5><ul><li>¿Supo manejar el momento emocional de la madre sin apresurarse?</li><li>¿Usó el silencio como herramienta o lo llenó rápido?</li><li>¿Conectó los síntomas escolares con el contexto familiar sin diagnosticar?</li><li>¿Valoró la derivación externa o intentó resolverlo todo desde el centro?</li><li>¿Cerró con acuerdos realistas o con expectativas imposibles de cumplir?</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ MODAL CONTRASEÑA ═══════════════════════════ -->
+<div class="modal-ov" id="modal">
+  <div class="modal-box">
+    <div class="modal-lock">🔐</div>
+    <div class="modal-t">Acceso Restringido</div>
+    <div class="modal-s">Esta sección contiene los casos de role-playing, reservada al profesorado. Introduce la contraseña para acceder.</div>
+    <input type="password" class="modal-inp" id="pwd" placeholder="••••" maxlength="8" onkeydown="if(event.key==='Enter')checkPwd()">
+    <div class="modal-err" id="pErr">Contraseña incorrecta.</div>
+    <button class="modal-btn" onclick="checkPwd()">Acceder</button>
+    <span class="modal-cancel" onclick="closeModal()">Cancelar</span>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ══════════════════════════════════════ -->
+<footer class="site-footer">
+  Universidad Francisco de Vitoria · Orientación Escolar y Familiar · Unidad 8: Alianza Escuela–Familia<br>
+  Con base en: López Larrosa (2010), Núñez Partido (2001), Berzosa, Cagigal &amp; Fernández-Santos (2009)
+</footer>
+
+<script>
+// ── NAVEGACIÓN ─────────────────────────────────────
+const pages = {fund:'pg-fund',conf:'pg-conf',prac:'pg-prac',casos:'pg-casos'};
+function goPage(id){
+  Object.values(pages).forEach(p=>document.getElementById(p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(pages[id]).classList.add('active');
+  const idx = Object.keys(pages).indexOf(id);
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── TABS ────────────────────────────────────────────
+function tabSwitch(btn,panel){
+  btn.closest('.tab-group').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.closest('.tab-group').querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panel).classList.add('active');
+}
+
+// ── ACCORDION ──────────────────────────────────────
+function toggleAcc(id){
+  const item = document.getElementById(id);
+  const body = item.querySelector('.accord-body');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  item.classList.toggle('open',!isOpen);
+}
+
+// ── CHECKLIST ──────────────────────────────────────
+function ck(el){el.classList.toggle('done')}
+
+// ── MODAL ──────────────────────────────────────────
+function openModal(){document.getElementById('modal').classList.add('open');setTimeout(()=>document.getElementById('pwd').focus(),100)}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('pwd').value='';document.getElementById('pErr').classList.remove('show');document.getElementById('pwd').classList.remove('err')}
+function checkPwd(){
+  const v=document.getElementById('pwd').value;
+  if(v==='1234'){closeModal();goPage('casos');}
+  else{
+    const i=document.getElementById('pwd');i.classList.add('err');document.getElementById('pErr').classList.add('show');
+    i.value='';setTimeout(()=>i.classList.remove('err'),400);
+  }
+}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+// ── CASES ──────────────────────────────────────────
+function showCase(n){
+  document.querySelectorAll('.cp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.case-tab-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById('c'+n).classList.add('active');
+  document.querySelectorAll('.case-tab-btn')[n-1].classList.add('active');
+}
+
+// ── CONFLICT ALGORITHM ─────────────────────────────
+const totalSteps=6;
+let currentStep=1;
+const feedbacks={
+  1:{
+    A:{type:'great',icon:'✅',title:'Respuesta óptima',text:'Validas la emoción del padre ("entiendo su preocupación"), no entras en el debate sobre culpas, y creas las condiciones físicas y relacionales para que la conversación pueda comenzar. El orientador mediador acoge antes de responder.',mediator:'El mediador crea contexto seguro antes de entrar en contenido. La invitación a sentarse es también una invitación a calmarse.'},
+    B:{type:'ok',icon:'⚠️',title:'Respuesta funcional pero arriesgada',text:'Entrar directamente en las notas responde a la demanda del padre, pero no desactiva la carga emocional. Si la tensión sigue alta, los datos académicos no van a ser escuchados de la misma forma.',mediator:'El mediador sabe que la información solo llega cuando el canal emocional está suficientemente abierto. Priorizar el dato antes de la emoción es un error frecuente.'},
+    C:{type:'wrong',icon:'❌',title:'Respuesta contraproducente',text:'La frase "antes de hablar de culpas" implícitamente confirma que hay culpas — solo que quieres hablar de hechos antes. El padre puede escuchar esto como una defensa del centro, lo que cerrará aún más la comunicación.',mediator:'El mediador evita el lenguaje que posiciona a alguna de las partes como culpable, incluso para negarlo.'},
+  },
+  2:{
+    A:{type:'great',icon:'✅',title:'Respuesta óptima',text:'El silencio acompañado es una herramienta poderosa. Al nombrarlo ("veo que esto es muy difícil"), validas la emoción sin amplificarla y sin apresurarte a resolverla. Das permiso a que la madre esté afectada, lo cual paradójicamente libera la tensión.',mediator:'El mediador usa el silencio como herramienta activa. No llena todos los silencios. La presencia tranquila vale más que cualquier frase de consuelo.'},
+    B:{type:'wrong',icon:'❌',title:'Respuesta poco efectiva',text:'Ignorar las lágrimas y seguir con el contenido envía el mensaje de que las emociones no son bienvenidas aquí. La madre se sentirá menos capaz de abrirse en las fases siguientes.',mediator:'El mediador no separa lo emocional de lo racional. Cuando una persona llora, la reunión ha cambiado de naturaleza. Ignorarlo es una forma de no escuchar.'},
+    C:{type:'ok',icon:'⚠️',title:'Respuesta comprensible pero prematura',text:'La frase "seguro que encontramos una solución" es demasiado optimista y rápida. Puede sonar a que quieres que deje de llorar para seguir con la agenda. La madre necesita sentirse escuchada, no consolada.',mediator:'El mediador distingue entre consolar (quitar la emoción) y acompañar (estar con la emoción). El segundo crea más confianza.'},
+  },
+  3:{
+    A:{type:'ok',icon:'⚠️',title:'Respuesta parcialmente correcta',text:'Proponer medidas del centro está bien, pero si lo haces antes de involucrar a la familia en la responsabilidad compartida, estás asumiendo toda la carga. El padre puede interpretar que la solución depende solo del centro.',mediator:'El mediador equilibra siempre la responsabilidad: si el centro propone, también pide. Si la familia propone, también apoya.'},
+    B:{type:'great',icon:'✅',title:'Respuesta óptima',text:'Reconoces la pregunta del padre como legítima ("es una buena pregunta") y la devuelves hacia el trabajo conjunto. Esto evita que el centro asuma toda la responsabilidad y posiciona a la familia como parte activa de la solución.',mediator:'El mediador no acepta el reparto asimétrico de responsabilidades. "¿Qué hará el centro?" sin "¿qué hará la familia?" es un callejón sin salida.'},
+    C:{type:'wrong',icon:'❌',title:'Respuesta contraproducente',text:'Defender al centro y señalar la responsabilidad de los padres generará resistencia inmediata. Aunque sea verdad, decirlo directamente en este momento cierra la alianza y no avanza la solución.',mediator:'El mediador nunca entra en la dinámica de asignación de culpa aunque la tenga clara. Su función es generar condiciones de cambio, no de justicia.'},
+  },
+  4:{
+    A:{type:'ok',icon:'⚠️',title:'Respuesta aceptable pero con límites',text:'Escuchar un poco puede ser valioso para entender la dinámica familiar. Pero sin intervención del orientador, la pareja puede instalarse en su conflicto y perder de vista el objetivo de la reunión: Carlos.',mediator:'El mediador puede dejar que emerja la tensión de pareja brevemente, pero tiene la responsabilidad de devolver el foco cuando la reunión se desvía.'},
+    B:{type:'great',icon:'✅',title:'Respuesta óptima',text:'Reconoces las tensiones sin juzgarlas ("entiendo que hay tensiones en casa"), pero devuelves el foco al alumno con suavidad y firmeza. Esta redirección es la esencia del papel mediador: sostener el encuadre.',mediator:'El mediador es quien mantiene el encuadre de la reunión. No puede controlar qué pasa en casa, pero sí puede controlar qué se trabaja en la sala.'},
+    C:{type:'wrong',icon:'❌',title:'Respuesta demasiado directiva',text:'Decirles explícitamente que "no es el lugar" puede interpretarse como una crítica a su relación y generar vergüenza o defensividad. Hay maneras más suaves de devolver el foco sin cortar la comunicación.',mediator:'El mediador redirige con suavidad, nunca con corrección. La diferencia entre "no es el lugar" y "nuestro foco hoy es..." es la diferencia entre cerrar y encauzar.'},
+  },
+  5:{
+    A:{type:'ok',icon:'⚠️',title:'Respuesta funcional pero impositiva',text:'Resumir los acuerdos está bien, pero la estructura "ustedes harán" seguida de un "¿de acuerdo?" no es realmente participativa. Los padres pueden asentir por presión social sin comprometerse de verdad.',mediator:'El mediador sabe que un acuerdo impuesto raramente se cumple. El compromiso real nace cuando cada parte define su propia aportación.'},
+    B:{type:'great',icon:'✅',title:'Respuesta óptima',text:'En lugar de imponer, preguntas. "¿Qué se lleva cada uno para hacer esta semana?" transfiere la responsabilidad de forma participativa. Las personas cumplen más fácilmente los compromisos que ellas mismas han formulado.',mediator:'El mediador usa preguntas para construir acuerdos, no declaraciones. El compromiso que nace de uno mismo es mucho más sostenible que el asignado.'},
+    C:{type:'wrong',icon:'❌',title:'Respuesta que diluye el cierre',text:'Dejar los acuerdos para un correo posterior diluye la responsabilidad y da la oportunidad de que cada parte lo olvide o lo reinterprete. Los acuerdos deben formularse en voz alta antes de despedirse.',mediator:'El mediador cierra los acuerdos en el momento. El correo posterior es complementario, nunca sustitutivo del resumen oral antes de despedirse.'},
+  },
+  6:{
+    A:{type:'great',icon:'✅',title:'Respuesta óptima',text:'El registro del acta, la fijación de seguimiento y la comunicación al tutor son los tres pasos que convierten una buena entrevista en un proceso real. Sin ellos, la reunión queda suspendida en el aire.',mediator:'El mediador completa el circuito. Una entrevista sin registro y seguimiento es una conversación, no una intervención.'},
+    B:{type:'wrong',icon:'❌',title:'Respuesta que rompe la continuidad',text:'Esperar a que el alumno mejore para contactar de nuevo es una estrategia reactiva. El seguimiento debe ser proactivo: si hay mejora, reforzarla; si no la hay, detectarlo a tiempo.',mediator:'El mediador programa el seguimiento antes de que haya un problema nuevo. La continuidad del proceso es parte de la intervención, no un extra opcional.'},
+    C:{type:'wrong',icon:'❌',title:'Respuesta que vulnera la confidencialidad',text:'Comentar con otros profesores "lo hablado en la reunión" puede vulnerar la confidencialidad de la familia. Solo debe compartirse lo que sea estrictamente necesario para la coordinación educativa.',mediator:'El mediador es garante de la confidencialidad. Sin ella, la familia no se abrirá en futuras entrevistas. La confianza se construye años y se destruye en segundos.'},
+  },
+};
+
+function answer(step, opt){
+  const fb = feedbacks[step][opt];
+  const el = document.getElementById('fb'+step);
+  el.innerHTML=`
+    <div class="feedback-box fb-${fb.type}">
+      <div class="fb-title">${fb.icon} ${fb.title}</div>
+      <div class="fb-text">${fb.text}</div>
+      <div class="fb-mediator"><strong>🔷 Papel del orientador mediador:</strong> ${fb.mediator}</div>
+    </div>
+    <button class="next-btn" onclick="nextStep(${step})">${step<totalSteps?'Siguiente situación →':'Ver resultado final →'}</button>
+  `;
+  // Disable buttons of this step
+  document.querySelectorAll('#s'+step+' .opt-btn').forEach(b=>b.disabled=true);
+}
+
+function nextStep(step){
+  document.getElementById('s'+step).classList.remove('active');
+  const nextId = step < totalSteps ? 's'+(step+1) : 'sfinal';
+  document.getElementById(nextId).classList.add('active');
+  currentStep = step+1;
+  const pct = Math.min(100, Math.round((currentStep/totalSteps)*100));
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('stepCtr').textContent = currentStep <= totalSteps ? `Paso ${currentStep} de ${totalSteps}` : 'Completado';
+  document.getElementById('pg-conf').scrollTo?.(0,0) || window.scrollTo(0,300);
+}
+
+function restartConflict(){
+  for(let i=1;i<=totalSteps;i++){
+    const s=document.getElementById('s'+i);
+    s.classList.remove('active');
+    const fb=document.getElementById('fb'+i);
+    if(fb)fb.innerHTML='';
+    s.querySelectorAll('.opt-btn').forEach(b=>b.disabled=false);
+  }
+  document.getElementById('sfinal').classList.remove('active');
+  document.getElementById('s1').classList.add('active');
+  currentStep=1;
+  document.getElementById('prog').style.width='12%';
+  document.getElementById('stepCtr').textContent='Paso 1 de 6';
+  window.scrollTo(0,300);
+}
+</script>
+</body>
+</html>
